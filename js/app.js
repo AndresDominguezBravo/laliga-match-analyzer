@@ -1,5 +1,5 @@
 import { loadData } from './data-service.js';
-import { currentDay, matchdays, analyze, filterMatches } from './match-analyzer.js';
+import { currentDay, nextMatchday, matchdays, analyze, filterMatches } from './match-analyzer.js';
 import { levels, leagueSize, statuses, timeZone, staleHours } from './config.js';
 
 const byId = id => document.getElementById(id);
@@ -82,6 +82,7 @@ function start({ table, calendar }) {
   const { matches, currentMatchday } = calendar;
   const days = matchdays(matches);
   const initial = currentDay(matches, currentMatchday);
+  const upcomingDay = nextMatchday(matches);
   const all = analyze(teams, matches);
   const date = new Date(updatedAt);
   const sync = (demo ? 'Muestra del ' : 'Sincronizado el ') + fullDate.format(date);
@@ -93,7 +94,8 @@ function start({ table, calendar }) {
   }
   renderTable(teams);
   for (const d of days) day.add(new Option('Jornada ' + d, d));
-  day.disabled = byId('today').disabled = !days.length;
+  day.disabled = !days.length;
+  byId('nextMatch').disabled = upcomingDay === null;
   for (let i = 1; i <= teams.length; i++) {
     if (i < teams.length) byId('gap').add(new Option(i + ' o más', i));
     byId('best').add(new Option('Hasta el ' + i + '.º', i));
@@ -127,9 +129,15 @@ function start({ table, calendar }) {
     day.value = initial ?? '';
     render();
   }
+  function goToNextMatch() {
+    if (upcomingDay !== null) {
+      day.value = upcomingDay;
+      render();
+    }
+  }
   byId('prev').onclick = () => { day.selectedIndex--; render(); };
   byId('next').onclick = () => { day.selectedIndex++; render(); };
-  byId('today').onclick = goToCurrent;
+  byId('nextMatch').onclick = goToNextMatch;
   day.onchange = render;
   byId('filters').onchange = render;
   byId('filters').onreset = event => {

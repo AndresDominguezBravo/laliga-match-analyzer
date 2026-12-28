@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { analyze, currentDay, filterMatches, matchdays } from '../js/match-analyzer.js';
+import { analyze, currentDay, filterMatches, matchdays, nextMatchday } from '../js/match-analyzer.js';
 
 const teams = Array.from({ length: 20 }, (_, i) => ({ id: 100 - i, position: i + 1, name: 'Club' }));
 function game(id, home, away, matchday = 1, status = 'TIMED', utcDate = '2026-09-11T12:00:00Z') {
@@ -69,4 +69,18 @@ test('un aplazado anterior no desplaza la jornada de referencia', () => {
   assert.equal(currentDay(games, 3), 3);
   games[2].status = 'FINISHED';
   assert.equal(currentDay(games, 3), 3);
+});
+
+test('el botón de próximo partido elige la jornada del próximo encuentro fechado', () => {
+  const now = Date.parse('2026-09-10T12:00:00Z');
+  const games = [
+    game(1, 1, 2, 17, 'FINISHED', '2026-09-01T10:00:00Z'),
+    game(2, 3, 4, 23, 'TIMED', '2026-09-12T10:00:00Z'),
+    game(3, 5, 6, 18, 'SCHEDULED', '2026-09-11T10:00:00Z'),
+    game(4, 7, 8, 19, 'POSTPONED', '2026-09-10T13:00:00Z'),
+    game(5, 9, 10, 20, 'SCHEDULED', null),
+  ];
+  assert.equal(nextMatchday(games, now), 18);
+  assert.equal(nextMatchday(games.filter(match => match.id !== 3), now), 23);
+  assert.equal(nextMatchday(games.filter(match => match.id !== 2 && match.id !== 3), now), null);
 });

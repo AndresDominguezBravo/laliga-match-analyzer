@@ -53,3 +53,12 @@ export function currentDay(matches, reportedDay, now = Date.now()) {
     && Date.parse(m.utcDate) >= now).sort((a, b) => Date.parse(a.utcDate) - Date.parse(b.utcDate));
   return upcoming[0]?.matchday ?? pending[0]?.matchday ?? days.at(-1) ?? null;
 }
+
+export function nextMatchday(matches, now = Date.now()) {
+  const upcoming = matches
+    .filter(match => ['TIMED', 'SCHEDULED'].includes(match.status)
+      && Number.isFinite(Date.parse(match.utcDate))
+      && Date.parse(match.utcDate) >= now)
+    .sort((a, b) => Date.parse(a.utcDate) - Date.parse(b.utcDate) || a.id - b.id);
+  return upcoming[0]?.matchday ?? null;
+}

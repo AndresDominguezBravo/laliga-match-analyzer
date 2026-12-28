@@ -1,0 +1,8 @@
+.metadata/
+.settings/
+.project
+.env*
+node_modules/
+data/.sync-*/
+_site/
+.DS_Store

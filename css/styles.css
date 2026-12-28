@@ -1,0 +1,109 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #12263b;
+  --sub: #536679;
+  --line: #dce3e9;
+  --accent: #c4f674;
+  --green: #086958;
+  font: 16px/1.45 system-ui, sans-serif;
+  color: var(--ink);
+  background: #f4f6f8;
+  font-variant-numeric: tabular-nums;
+}
+body, h1, h2, p { margin: 0 }
+.wrap { width: min(1120px, 94%); margin: auto }
+button, select { font: inherit; color: inherit; cursor: pointer }
+button { border: 0; background: none; padding: 0; font-weight: 650 }
+button:disabled, select:disabled { opacity: .4; cursor: default }
+:focus-visible { outline: 3px solid #498ff4; outline-offset: 3px }
+header { background: var(--ink); color: white }
+.top, h1, nav, .toolbar, .picker, .summary, #legend, .club { display: flex; align-items: center }
+.top, .summary { justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.top { padding: 25px 0 16px }
+h1 { font-size: 1.35rem; letter-spacing: -.04em }
+h1 span { font-weight: 420; margin-left: .3em }
+svg { color: var(--accent); width: 38px; margin-right: 12px }
+#sync { font-size: .82rem; color: #d2dbe4 }
+nav { gap: 30px }
+nav button { padding: 12px 0; color: #c2cedb; border-bottom: 3px solid transparent }
+nav button[aria-pressed=true], nav button:hover { color: var(--accent); border-color: currentColor }
+main.wrap { padding-top: 26px; min-height: 65vh }
+#notice { margin-bottom: 20px; background: #fff3d4; color: #714c02; padding: 10px 15px; border-radius: 9px; font-size: .86rem }
+.toolbar, .picker { gap: 16px }
+.picker button, select { border: 1px solid #cdd7de; border-radius: 8px; background: white; min-height: 42px }
+.picker button { width: 42px; font: 26px/1 system-ui }
+.picker select { background: transparent; border: 0; font-size: 1.55rem; font-weight: 730; letter-spacing: -.035em }
+.link { font-size: .9rem; color: var(--green); min-height: 42px }
+.link:hover { text-decoration: underline }
+.note { color: var(--sub); margin: 10px 0 20px; font-size: .9rem }
+form, article, table, .empty { border: 1px solid var(--line); background: white; border-radius: 12px }
+form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 16px; padding: 18px; align-items: end }
+label { font-size: .79rem; font-weight: 650; color: var(--sub) }
+label select { display: block; width: 100%; padding: 0 8px; margin-top: 6px; color: var(--ink); font-size: .9rem; font-weight: 450 }
+select:hover, .picker button:enabled:hover { border-color: var(--green) }
+h2 { font-size: 1.18rem; letter-spacing: -.02em }
+.summary { margin: 28px 0 18px }
+#legend { flex-wrap: wrap; gap: 8px 18px; font-size: .77rem; color: var(--sub) }
+#legend span::before { content: ''; display: inline-block; background: var(--tone); width: 9px; height: 9px; border-radius: 50%; margin-right: 6px }
+.headings, article {
+  display: grid; grid-template-columns: 16% 1fr 70px 1fr 19%; align-items: center;
+  gap: 10px; padding: 17px 20px; margin-bottom: 8px;
+}
+.headings { padding-block: 0; font-size: .71rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--sub) }
+.headings span:nth-child(2) { text-align: right }
+.info { font-size: .84rem; font-weight: 620 }
+small { color: var(--sub); font-size: .78rem; font-weight: 500; display: block }
+.info small { margin-top: 3px }
+.club { gap: 10px; font-size: .94rem; font-weight: 650; overflow-wrap: anywhere }
+.home { flex-direction: row-reverse; text-align: right }
+.club small { flex: none; padding: 3px 6px; background: #eff3f6; border-radius: 6px; font-weight: 680 }
+img, .badge { flex: none; width: 32px; height: 34px; object-fit: contain }
+.badge { display: grid; place-items: center; background: #23465d; color: #e6fbce; font-size: .73rem; clip-path: polygon(0 8%,50% 0,100% 8%,94% 74%,50% 100%,6% 74%) }
+.away .badge { background: #326961 }
+.score { text-align: center; white-space: nowrap; font-size: 1.06rem }
+.gap { display: flex; flex-wrap: wrap; gap: 4px; justify-content: space-between; align-items: baseline; font-size: .86rem; color: var(--tone, var(--sub)) }
+.gap small { font-size: .72rem }
+.track { width: 100%; height: 6px; border-radius: 6px; background: #e9edf0; overflow: hidden }
+.track div { height: 100%; background: var(--tone); border-radius: inherit }
+.empty { padding: 36px 12px; text-align: center }
+table { margin-top: 20px; width: 100%; border-spacing: 0; text-align: center }
+td, th { padding: 12px; border-bottom: 1px solid var(--line) }
+tr:last-child td, tbody tr:last-child th { border: 0 }
+thead { font-size: .8rem; color: var(--sub) }
+th:nth-child(2) { text-align: left; width: 65% }
+td:last-child { font-weight: 750 }
+footer.wrap { font-size: .78rem; padding: 30px 0; color: var(--sub) }
+a { color: inherit }
+@media (max-width: 970px) {
+  form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+  form button { grid-column: 1/-1; justify-self: center }
+  .headings { display: none }
+  article { grid-template-columns: 1fr 64px 1fr; gap: 14px; padding: 16px }
+  .info { grid-column: 1/-1; display: flex; justify-content: space-between; align-items: baseline }
+  .gap { grid-column: 1/-1 }
+}
+@media (max-width: 620px) {
+  .wrap { width: 92% }
+  .top { padding: 18px 0 8px }
+  h1 { font-size: 1.15rem }
+  #sync { font-size: .74rem }
+  main.wrap { padding-top: 16px }
+  .toolbar { justify-content: space-between; flex-wrap: wrap; gap: 6px }
+  .picker { gap: 6px }
+  .picker button { width: 36px }
+  .picker select { font-size: 1.17rem }
+  .link { font-size: .8rem }
+  form { padding: 12px 10px 2px; gap: 8px }
+  label, label select { font-size: .77rem }
+  label select { padding: 0 3px }
+  .summary { margin: 20px 0 12px }
+  #legend { display: grid; grid-template-columns: 1fr 1fr; width: 100% }
+  article { padding: 12px; gap: 10px 4px; grid-template-columns: 1fr 50px 1fr }
+  .club:not(.table) { flex-direction: column; gap: 5px; text-align: center; align-self: stretch }
+  .club small { margin-top: auto }
+  .club, .score { font-size: .85rem }
+  .info, .info small { font-size: .74rem }
+  td, th { padding: 10px 4px; font-size: .82rem }
+  .table { gap: 5px }
+  .table img, .table .badge { width: 23px; height: 25px; font-size: .6rem }
+}

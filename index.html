@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>LaLiga Match Analyzer</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <h1><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="currentColor"/><path d="M8 29l4-11h5l-4 11zm8 0 6-17h5l-6 17zm8 0 4-11h5l-4 11z" fill="#11253a"/></svg>LaLiga <span>Match Analyzer</span></h1>
+      <div id="sync"></div>
+    </div>
+    <nav class="wrap" aria-label="Secciones">
+      <button id="gamesTab" aria-pressed="true" aria-controls="games">Partidos</button>
+      <button id="tableTab" aria-pressed="false" aria-controls="ranking">Clasificación</button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <p id="loading" role="status">Cargando clasificación y calendario…</p>
+    <p id="notice" role="status" hidden></p>
+    <div id="content" hidden>
+      <section id="games" aria-label="Partidos">
+        <div class="toolbar">
+          <div class="picker">
+            <button type="button" id="prev" aria-label="Jornada anterior">‹</button>
+            <select id="day" aria-label="Jornada seleccionada"></select>
+            <button type="button" id="next" aria-label="Jornada siguiente">›</button>
+          </div>
+          <button type="button" class="link" id="today">Jornada actual</button>
+        </div>
+        <p class="note">Todas las jornadas usan la <strong>clasificación actual</strong>. El índice mide la distancia entre puestos, no la probabilidad de ganar.</p>
+        <form id="filters">
+          <label>Diferencia mínima<select id="gap"><option value="">Cualquiera</option></select></label>
+          <label>Estado<select id="status"><option value="">Todos</option></select></label>
+          <label>Mejor clasificado<select id="best"><option value="">Sin límite</option></select></label>
+          <label>Peor clasificado<select id="worst"><option value="">Sin límite</option></select></label>
+          <button class="link" type="reset">Restablecer</button>
+        </form>
+        <div class="summary">
+          <h2 id="count" aria-live="polite"></h2>
+          <div id="legend" aria-label="Escala de diferencia de posiciones"></div>
+        </div>
+        <div class="headings" aria-hidden="true">
+          <span>Fecha · Madrid</span><span>Local</span><span></span><span>Visitante</span><span>Diferencia ↓</span>
+        </div>
+        <div id="list"></div>
+      </section>
+      <section id="ranking" hidden>
+        <h2>Clasificación actual</h2>
+        <table>
+          <thead><tr><th scope="col">Pos.</th><th scope="col">Equipo</th><th scope="col" title="Partidos jugados">PJ</th><th scope="col" title="Diferencia de goles">DG</th><th scope="col" title="Puntos">Pts</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="emptyTable" hidden>Clasificación no disponible.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">Horas de Madrid · <a href="https://www.football-data.org/">Football data provided by the Football-Data.org API</a></footer>
+</body>
+</html>

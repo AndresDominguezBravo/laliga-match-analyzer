@@ -1,6 +1,6 @@
 {
   "season": "2026/27",
-  "updatedAt": "2026-12-29T12:26:12.780Z",
+  "updatedAt": "2026-12-30T11:49:10.263Z",
   "currentMatchday": 23,
   "matches": [
     {
@@ -2248,93 +2248,93 @@
       "score": null
     },
     {
-      "id": 564818,
-      "matchday": 20,
-      "utcDate": "2027-01-17T00:00:00Z",
-      "status": "SCHEDULED",
-      "homeId": 84,
-      "awayId": 86,
-      "score": null
-    },
-    {
-      "id": 564819,
-      "matchday": 20,
-      "utcDate": "2027-01-17T00:00:00Z",
-      "status": "SCHEDULED",
-      "homeId": 81,
-      "awayId": 285,
-      "score": null
-    },
-    {
-      "id": 564820,
-      "matchday": 20,
-      "utcDate": "2027-01-17T00:00:00Z",
-      "status": "SCHEDULED",
-      "homeId": 94,
-      "awayId": 263,
-      "score": null
-    },
-    {
-      "id": 564821,
-      "matchday": 20,
-      "utcDate": "2027-01-17T00:00:00Z",
-      "status": "SCHEDULED",
-      "homeId": 5335,
-      "awayId": 79,
-      "score": null
-    },
-    {
       "id": 564822,
       "matchday": 20,
-      "utcDate": "2027-01-17T00:00:00Z",
-      "status": "SCHEDULED",
+      "utcDate": "2027-01-15T20:00:00Z",
+      "status": "TIMED",
       "homeId": 88,
       "awayId": 80,
       "score": null
     },
     {
-      "id": 564823,
+      "id": 564820,
       "matchday": 20,
-      "utcDate": "2027-01-17T00:00:00Z",
-      "status": "SCHEDULED",
-      "homeId": 558,
-      "awayId": 95,
-      "score": null
-    },
-    {
-      "id": 564824,
-      "matchday": 20,
-      "utcDate": "2027-01-17T00:00:00Z",
-      "status": "SCHEDULED",
-      "homeId": 82,
-      "awayId": 77,
-      "score": null
-    },
-    {
-      "id": 564825,
-      "matchday": 20,
-      "utcDate": "2027-01-17T00:00:00Z",
-      "status": "SCHEDULED",
-      "homeId": 87,
-      "awayId": 559,
-      "score": null
-    },
-    {
-      "id": 564826,
-      "matchday": 20,
-      "utcDate": "2027-01-17T00:00:00Z",
-      "status": "SCHEDULED",
-      "homeId": 90,
-      "awayId": 560,
+      "utcDate": "2027-01-16T13:00:00Z",
+      "status": "TIMED",
+      "homeId": 94,
+      "awayId": 263,
       "score": null
     },
     {
       "id": 564827,
       "matchday": 20,
-      "utcDate": "2027-01-17T00:00:00Z",
-      "status": "SCHEDULED",
+      "utcDate": "2027-01-16T15:15:00Z",
+      "status": "TIMED",
       "homeId": 78,
       "awayId": 92,
+      "score": null
+    },
+    {
+      "id": 564826,
+      "matchday": 20,
+      "utcDate": "2027-01-16T17:30:00Z",
+      "status": "TIMED",
+      "homeId": 90,
+      "awayId": 560,
+      "score": null
+    },
+    {
+      "id": 564818,
+      "matchday": 20,
+      "utcDate": "2027-01-16T20:00:00Z",
+      "status": "TIMED",
+      "homeId": 84,
+      "awayId": 86,
+      "score": null
+    },
+    {
+      "id": 564824,
+      "matchday": 20,
+      "utcDate": "2027-01-17T13:00:00Z",
+      "status": "TIMED",
+      "homeId": 82,
+      "awayId": 77,
+      "score": null
+    },
+    {
+      "id": 564819,
+      "matchday": 20,
+      "utcDate": "2027-01-17T15:15:00Z",
+      "status": "TIMED",
+      "homeId": 81,
+      "awayId": 285,
+      "score": null
+    },
+    {
+      "id": 564825,
+      "matchday": 20,
+      "utcDate": "2027-01-17T17:30:00Z",
+      "status": "TIMED",
+      "homeId": 87,
+      "awayId": 559,
+      "score": null
+    },
+    {
+      "id": 564823,
+      "matchday": 20,
+      "utcDate": "2027-01-17T20:00:00Z",
+      "status": "TIMED",
+      "homeId": 558,
+      "awayId": 95,
+      "score": null
+    },
+    {
+      "id": 564821,
+      "matchday": 20,
+      "utcDate": "2027-01-18T20:00:00Z",
+      "status": "TIMED",
+      "homeId": 5335,
+      "awayId": 79,
       "score": null
     },
     {
